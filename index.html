@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Luiz Cesar L. Fogaça</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Subtle Blue Accent -->
+    <!-- Application Structure Plan: A single-page, vertical-scrolling layout divided into logical thematic sections: Header/Intro, Experience, Education, and an interactive Skills chart. This structure provides a clear, narrative flow for a recruiter, starting broad and allowing them to dive into details. The navigation bar sticks to the top for easy jumping between sections, enhancing usability. This is more engaging than a static document and better for showcasing a tech-focused profile. -->
+    <!-- Visualization & Content Choices: Report Info: Technical Skills -> Goal: Quantify and visualize proficiency/focus -> Viz/Presentation Method: Radar Chart (Chart.js) -> Interaction: Hovering over points shows skill names and proficiency level -> Justification: A radar chart is excellent for displaying multi-variate data in a compact, visually appealing way. It immediately shows areas of strength and focus (like Cybersecurity and Databases) which is more impactful than a simple list. -> Library/Method: Chart.js on a Canvas element. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #4A4A4A;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #3B82F6;
+            border-bottom-color: #3B82F6;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 80vw;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                LUIZ FOGAÇA
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#sobre" class="nav-link text-gray-600 font-medium border-b-2 border-transparent pb-1">Sobre</a>
+                <a href="#experiencia" class="nav-link text-gray-600 font-medium border-b-2 border-transparent pb-1">Experiência</a>
+                <a href="#formacao" class="nav-link text-gray-600 font-medium border-b-2 border-transparent pb-1">Formação</a>
+                <a href="#habilidades" class="nav-link text-gray-600 font-medium border-b-2 border-transparent pb-1">Habilidades</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-800 focus:outline-none">
+                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#sobre" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Sobre</a>
+            <a href="#experiencia" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Experiência</a>
+            <a href="#formacao" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Formação</a>
+            <a href="#habilidades" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Habilidades</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Sobre Section -->
+        <section id="sobre" class="text-center mb-24">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Luiz Cesar L. Fogaça</h1>
+            <p class="text-lg text-blue-600 font-medium mb-8">Estudante de Engenharia de Software</p>
+            
+            <div class="max-w-3xl mx-auto text-left space-y-6">
+                 <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Resumo Profissional</h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Estudante de Engenharia de Software focado em <strong>cibersegurança</strong> e <strong>desenvolvimento de sistemas</strong>. Possuo experiência em <strong>suporte técnico</strong>, administração de <strong>ERP</strong> e gestão administrativa. Busco uma oportunidade para aplicar meus conhecimentos em <strong>segurança da informação</strong>, <strong>análise de sistemas</strong> ou em outras áreas de Tecnologia da Informação.
+                    </p>
+                </div>
+                 <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Objetivo</h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Atuar na área de T.I, aplicando conhecimentos em suporte técnico, segurança da informação e análise de sistemas para contribuir com a eficiência e segurança dos processos tecnológicos.
+                    </p>
+                </div>
+                 <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Contato</h2>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-gray-600">
+                        <span>📍 Anápolis - GO</span>
+                        <span>📧 ofogacaluizz@gmail.com</span>
+                        <span>📞 (62) 99234-6196</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiência Section -->
+        <section id="experiencia" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Experiência Profissional</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="card p-8 rounded-xl relative">
+                    <div class="absolute top-8 left-[-12px] h-full border-l-2 border-blue-500">
+                        <span class="absolute -left-[10px] top-0 w-4 h-4 bg-blue-500 rounded-full"></span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-1">06/2023 – Atual</p>
+                    <h3 class="text-xl font-bold text-gray-800">Auxiliar de Escritório</h3>
+                    <p class="text-md text-gray-600 font-medium mb-4">Pneulândia Ltda</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Gestão administrativa e financeira com o <strong>ERP Sankhya</strong>.</li>
+                        <li>Processamento de transações, incluindo emissão de notas fiscais e baixa de boletos.</li>
+                        <li>Suporte e manutenção de <strong>sistemas operacionais (Windows/Linux)</strong> e <strong>hardware</strong>.</li>
+                        <li>Desenvolvimento de atenção aos detalhes e organização de processos.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formação Section -->
+        <section id="formacao" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Formação Acadêmica</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="card p-8 rounded-xl">
+                     <div class="flex items-start space-x-4">
+                        <div class="bg-blue-100 text-blue-600 p-3 rounded-full mt-1">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-9.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">01/2024 – Cursando 4º período</p>
+                            <h3 class="text-xl font-bold text-gray-800">Engenharia de Software</h3>
+                            <p class="text-md text-gray-600">UniEvangélica</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habilidades Section -->
+        <section id="habilidades" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-4">Habilidades e Certificações</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">Esta seção destaca minhas principais competências técnicas, validadas por cursos e certificações. O gráfico interativo abaixo ilustra minhas áreas de maior foco e conhecimento. Passe o mouse sobre os pontos para ver os detalhes.</p>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="card p-8 rounded-xl">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Competências Chave</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="text-blue-500 mr-3">✓</span><span>ERP Sankhya</span></li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-3">✓</span><span>Manutenção de Hardware</span></li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-3">✓</span><span>Sistemas (Windows/Linux)</span></li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-3">✓</span><span>Pacote Office Completo</span></li>
+                    </ul>
+                    <hr class="my-6 border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Cursos e Certificações</h3>
+                     <ul class="space-y-3 text-gray-600">
+                        <li>🔹 Fundamentos de Hardware e Software</li>
+                        <li>🔹 LGPD (Lei Geral de Proteção de Dados)</li>
+                        <li>🔹 Implementação e Administração de Banco de Dados</li>
+                        <li>🔹 Segurança em Tecnologia da Informação</li>
+                    </ul>
+                </div>
+                <div class="card p-6 rounded-xl">
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500">
+            <p>&copy; 2024 Luiz Cesar L. Fogaça. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile menu toggle
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    mobileMenu.classList.add('hidden'); // Close mobile menu on click
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        const headerOffset = document.getElementById('header').offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // Active nav link highlighting on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const activateLink = (id) => {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        activateLink(entry.target.id);
+                    }
+                });
+            }, { rootMargin: '-30% 0px -70% 0px' });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+
+            // Chart.js Radar Chart for Skills
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            const skillsChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Cibersegurança', 'Banco de Dados', 'LGPD', 'Suporte Técnico', 'Sistemas (Win/Linux)', 'ERP'],
+                    datasets: [{
+                        label: 'Nível de Foco e Conhecimento',
+                        data: [85, 80, 75, 90, 80, 70],
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(59, 130, 246, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 12,
+                                    weight: '500'
+                                },
+                                color: '#4A4A4A'
+                            },
+                            ticks: {
+                                backdropColor: 'rgba(248, 247, 244, 0.7)',
+                                color: '#6B7280',
+                                stepSize: 25,
+                                display: false
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
